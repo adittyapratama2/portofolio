@@ -39,7 +39,7 @@ export function Header({ lang, t, path }: { lang: Locale; t: Dict; path: string 
     <Link
       href={href(lang, to)}
       aria-current={path === to ? "page" : undefined}
-      className={`flex min-h-11 items-center px-1.5 text-sm transition-colors hover:text-ink sm:px-3 ${path === to ? "text-ink" : "text-mute"}`}
+      className={`flex min-h-11 items-center whitespace-nowrap px-1.5 text-sm transition-colors hover:text-ink sm:px-3 ${path === to ? "text-ink" : "text-mute"}`}
     >
       {label}
     </Link>
@@ -49,11 +49,13 @@ export function Header({ lang, t, path }: { lang: Locale; t: Dict; path: string 
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6">
         <Link href={href(lang, "")} aria-label="Adittya Pratama" className="flex min-h-11 items-center text-[15px] font-extrabold tracking-tight sm:text-base">
           <Logo className="h-7 w-auto shrink-0" />
-          <span className="brand-name ml-2 overflow-hidden max-[359px]:hidden whitespace-nowrap">Adittya Pratama</span>
+          <span className={`brand-name ml-2 overflow-hidden whitespace-nowrap ${lang === "id" ? "max-[439px]:hidden" : "max-[359px]:hidden"}`}>Adittya Pratama</span>
         </Link>
         <nav className="flex items-center sm:gap-1" aria-label="Main">
           {navLink("/products", t.nav.products)}
           {navLink("/profile", t.nav.profile)}
+          {/* The small-business page exists in Indonesian only. */}
+          {lang === "id" && navLink("/usaha", "Untuk Usaha")}
           <Link
             href={href(other, path)}
             hrefLang={other}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "../dictionaries";
 import { Logo } from "../logo";
 import { Footer, pillBtn, textLink } from "../site";
-import { LivestockScreen, ProjectScreen } from "./screens";
+import { LivestockScreen, ProjectScreen, ShopScreen } from "./screens";
 
 // Indonesian only, for small businesses. Copy lives here because there is no English version to keep in step.
 const PATH = "/id/usaha";
@@ -25,6 +25,12 @@ const PROBLEMS = [
 
 const EXAMPLES = [
   {
+    name: "Penjualan dan stok toko",
+    problem: "Penjualan dicatat di buku, pesanan masuk lewat chat, dan stok baru dihitung saat barang sudah habis.",
+    solution: "Setiap penjualan langsung mengurangi stok. Omzet hari ini, barang terlaris, dan barang yang perlu dibeli lagi terlihat di satu layar.",
+    Screen: ShopScreen,
+  },
+  {
     name: "Pencatatan ternak",
     problem: "Bobot, pakan, dan kesehatan ternak dicatat di buku yang berbeda. Perkembangan satu ekor sulit dilihat.",
     solution: "Setiap ternak punya satu catatan. Daftar ternak, riwayat timbang, dan laporan diambil dari data yang sama.",
@@ -43,6 +49,21 @@ const STEPS = [
   { title: "Sepakati yang dibuat.", text: "Saya tuliskan alur kerja, isi sistem, biaya, dan perkiraan waktunya. Pengerjaan mulai setelah Anda setuju." },
   { title: "Coba sambil dibangun.", text: "Bagian yang paling dibutuhkan dibuat lebih dulu. Anda mencobanya, lalu saya sesuaikan." },
   { title: "Mulai dipakai.", text: "Saya dampingi Anda dan tim saat sistem mulai dipakai untuk pekerjaan sehari-hari." },
+];
+
+const FAQ = [
+  {
+    title: "Berapa biayanya?",
+    text: "Tergantung isi sistemnya. Setelah ngobrol, saya tuliskan rincian biayanya, dan pengerjaan baru mulai setelah Anda setuju.",
+  },
+  {
+    title: "Data usaha saya milik siapa?",
+    text: "Milik Anda. Anda bisa meminta salinannya kapan saja, dan saya tidak membagikannya ke pihak lain.",
+  },
+  {
+    title: "Bagaimana kalau ada error?",
+    text: "Kabari saya lewat WhatsApp, lalu saya cek dan perbaiki. Masa perbaikan dan biaya perawatannya ditulis di kesepakatan sebelum pengerjaan mulai.",
+  },
 ];
 
 const h2 = "text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] text-balance sm:text-5xl";
@@ -85,7 +106,7 @@ export default async function Usaha({ params }: PageProps<"/[lang]/usaha">) {
             Catatan usaha Anda, rapi di satu tempat.
           </h1>
           <p className="mt-8 max-w-[52ch] text-lg text-mute">
-            Saya Adittya Pratama, developer. Saya membuat sistem pencatatan untuk usaha kecil yang masih mengandalkan buku, chat, dan Excel.
+            Saya Adittya, 7 tahun membuat sistem. Saya bantu usaha kecil yang masih mengandalkan buku, chat, dan Excel.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={WHATSAPP} className={`${pillBtn} min-h-12 px-6 text-base`} rel="noopener noreferrer">
@@ -112,9 +133,9 @@ export default async function Usaha({ params }: PageProps<"/[lang]/usaha">) {
         </section>
 
         <section id="contoh" className={`${section} scroll-mt-0`}>
-          <h2 className={h2}>Dua contoh sistem.</h2>
+          <h2 className={h2}>Tiga contoh sistem.</h2>
           <p className="mt-4 max-w-[60ch] text-lg text-mute">
-            Tampilan di bawah digambar ulang dengan data fiktif. Sistem untuk usaha Anda mengikuti cara kerja Anda sendiri.
+            Tampilan di bawah adalah gambaran dengan data fiktif. Sistem untuk usaha Anda mengikuti cara kerja Anda sendiri.
           </p>
           {EXAMPLES.map(({ name, problem, solution, Screen }) => (
             <article key={name} className="mt-14 grid gap-8 border-t-2 border-ink pt-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
@@ -144,6 +165,20 @@ export default async function Usaha({ params }: PageProps<"/[lang]/usaha">) {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className={section}>
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+            <h2 className={h2}>Yang sering ditanyakan.</h2>
+            <ul className="draw-rules border-b border-line">
+              {FAQ.map((x) => (
+                <li key={x.title} className="py-6">
+                  <h3 className="text-xl font-bold tracking-[-0.02em]">{x.title}</h3>
+                  <p className="mt-1 text-lg text-mute">{x.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
