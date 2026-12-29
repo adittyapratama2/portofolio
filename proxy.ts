@@ -8,6 +8,13 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/id" || pathname.startsWith("/id/")) return;
 
+  // The small-business page exists in Indonesian only. Temporary redirect, so an English version can take "/usaha" later.
+  if (pathname === "/usaha" || pathname === "/en/usaha") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/id/usaha";
+    return NextResponse.redirect(url, 307);
+  }
+
   // The OG image URL emitted in metadata is "/en/opengraph-image"; crawlers should get it without a redirect.
   if (pathname.startsWith("/en/") && pathname.endsWith("/opengraph-image")) return;
 

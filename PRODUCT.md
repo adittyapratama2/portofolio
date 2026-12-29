@@ -39,6 +39,7 @@ End-to-end systems for real institutions. One person has carried a system from s
 - Case studies chosen for display: SIMANTAP and PMB (student information system and admissions), Dolanan (event-driven educational gaming platform), and the double-entry accounting engine from the factory ERP, and the applied RAG thesis.
 - Excluded from the portfolio: `cleanyourtv` (repo belongs to another author), game projects, affiliate and personal finance work.
 - Contact only through email and LinkedIn (GitHub also listed in the resume). The phone number in the resume must not appear on the site.
+- Exception, approved by the user on 2026-12-29: `/id/usaha`, the page for Indonesian small businesses, uses a WhatsApp button with that number as its contact route. The page is Indonesian only. The number stays off every other page.
 - Undecided: primary audience, final domain, whether to show a profile photo, how automated content is produced and reviewed, hosting details on the sibling's server.
 
 ## Brand Commitments
