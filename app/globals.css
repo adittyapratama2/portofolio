@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
-/* Light only: the brief is one bright page plus one dark panel, so no theme toggle ships. */
+/* Light only, warm paper ground. One accent (cobalt) is reserved for actions; nothing else is saturated. */
 @theme inline {
-  --font-sans: var(--font-instrument), system-ui, sans-serif;
-  --color-paper: #fafafa;
-  --color-card: #ffffff;
-  --color-ink: #111113;
-  --color-mute: #595960;
-  --color-line: #e4e4e7;
-  --color-wash: #f0f0f2;
-  --color-night: #0c0b0d;
-  --color-night-mute: #c8c3bd;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --color-paper: #f5f1e8;
+  --color-card: #fbf9f4;
+  --color-ink: #16140f;
+  --color-mute: #5c574c;
+  --color-line: #d6cfbe;
+  --color-wash: #ebe5d5;
+  --color-accent: #1d3fd1;
+  --color-accent-hover: #1631a8;
 }
 
 :root {
   color-scheme: light;
-  scrollbar-color: #c9c9ce var(--color-paper);
+  scrollbar-color: #c8c0ac var(--color-paper);
 }
 
 html {
@@ -33,27 +33,16 @@ body {
 }
 
 ::selection {
-  background: #ffd9c7;
+  background: #c9d3fa;
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
-.on-night :focus-visible {
-  outline-color: #fff;
-}
-
-/* The one gradient: the hero's accent word, tinted warm to echo the dark panel's glow. */
-.accent-word {
-  background: linear-gradient(100deg, #e0343f 0%, #e8591f 55%, #d4780a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 /* The one authored moment: hero lines rise in once, in sequence. */
 @keyframes rise {

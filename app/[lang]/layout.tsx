@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
 import "../globals.css";
 
-const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
+const grotesk = Schibsted_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
 
 // Domain is not bought yet, so the Vercel URL is the default. Set SITE_URL when a custom domain goes live.
 const siteUrl = new URL(process.env.SITE_URL ?? "https://adittya-pratama.vercel.app");
@@ -45,7 +45,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html
       lang={lang}
-      className={`${instrument.variable} h-full antialiased`}
+      className={`${grotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

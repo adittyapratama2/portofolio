@@ -18,7 +18,8 @@
       "I build those systems."
     ],
     "accent": "records.",
-    "sub": "Adittya Pratama, full-stack developer and system analyst."
+    "sub": "Adittya Pratama, full-stack developer and system analyst.",
+    "schematic": "Request path of the production systems. A schematic, not a screenshot."
   },
   "stack": [
     "NestJS",
@@ -112,7 +113,10 @@
         "headline": "A research game with events at its core.",
         "text": "An event-driven monorepo that serves as a doctoral research instrument, structured with DDD and recorded in Architecture Decision Records.",
         "meta": "Lead architect and core engineer",
-        "link": { "label": "Visit ayodolanan.com", "url": "https://ayodolanan.com" },
+        "link": {
+          "label": "Visit ayodolanan.com",
+          "url": "https://ayodolanan.com"
+        },
         "stack": [
           "NestJS",
           "Next.js",
@@ -353,7 +357,7 @@
     },
     {
       "value": "4",
-      "label": "systems, from admissions to a factory ledger"
+      "label": "case studies: SIMANTAP + PMB, Dolanan, accounting engine, RAG thesis"
     }
   ]
 }

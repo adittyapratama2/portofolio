@@ -18,7 +18,8 @@
       "Saya membangun sistemnya."
     ],
     "accent": "catatan.",
-    "sub": "Adittya Pratama, full-stack developer dan system analyst."
+    "sub": "Adittya Pratama, full-stack developer dan system analyst.",
+    "schematic": "Alur permintaan sistem produksi. Skema, bukan tangkapan layar."
   },
   "stack": [
     "NestJS",
@@ -112,7 +113,10 @@
         "headline": "Game riset dengan event sebagai inti.",
         "text": "Monorepo berbasis event yang menjadi instrumen riset doktoral, distrukturkan dengan DDD dan dicatat dalam Architecture Decision Record.",
         "meta": "Lead architect dan core engineer",
-        "link": { "label": "Buka ayodolanan.com", "url": "https://ayodolanan.com" },
+        "link": {
+          "label": "Buka ayodolanan.com",
+          "url": "https://ayodolanan.com"
+        },
         "stack": [
           "NestJS",
           "Next.js",
@@ -353,7 +357,7 @@
     },
     {
       "value": "4",
-      "label": "sistem, dari penerimaan sampai buku besar pabrik"
+      "label": "studi kasus: SIMANTAP + PMB, Dolanan, mesin akuntansi, tesis RAG"
     }
   ]
 }

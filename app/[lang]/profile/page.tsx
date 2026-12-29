@@ -40,8 +40,8 @@ export default async function Profile({ params }: PageProps<"/[lang]/profile">) 
         </section>
 
         <section className="mx-auto w-full max-w-3xl px-4 pt-14 sm:px-6">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-5 rounded-[2rem] border border-line bg-card p-6 sm:p-8">
-            <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-ink text-paper">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-5 rounded-sm border border-line bg-card p-6 sm:p-8">
+            <span className="grid size-16 shrink-0 place-items-center rounded-sm bg-ink text-paper">
               <Logo className="h-8 w-auto" />
             </span>
             <div className="min-w-[14rem] flex-1">
@@ -90,7 +90,7 @@ export default async function Profile({ params }: PageProps<"/[lang]/profile">) 
                 <p className="text-mute">{r.text}</p>
                 <ul className="flex flex-wrap gap-2 lg:justify-end">
                   {r.tags.map((tag) => (
-                    <li key={tag} className="rounded-full border border-line bg-card px-3 py-1 text-sm text-mute">
+                    <li key={tag} className="rounded-sm border border-line bg-card px-3 py-1 text-sm text-mute">
                       {tag}
                     </li>
                   ))}
@@ -108,7 +108,7 @@ export default async function Profile({ params }: PageProps<"/[lang]/profile">) 
             {p.habits.items.map((f, i) => {
               const Diagram = diagrams[i];
               return (
-                <li key={f.title} className="rounded-[1.5rem] bg-wash p-6 sm:p-8">
+                <li key={f.title} className="rounded-sm bg-wash p-6 sm:p-8">
                   <Diagram />
                   <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{f.title}</h3>
                   <p className="mt-2 text-mute">{f.text}</p>
